@@ -410,7 +410,12 @@ export function startFirestoreSync() {
           dispatchEvents(['cng-station-status-updated', 'cng-owners-updated'])
           return
         }
-        if (snap.metadata.fromCache || flags.ownersSeeded) return
+        if (snap.metadata.fromCache) return
+        if (flags.ownersSeeded) {
+          safeWriteJson(OWNER_ACCOUNTS_KEY, [])
+          dispatchEvents(['cng-station-status-updated', 'cng-owners-updated'])
+          return
+        }
         const localOwners = safeReadJson(OWNER_ACCOUNTS_KEY, [])
         if (Array.isArray(localOwners) && localOwners.length > 0) {
           for (const owner of localOwners) {
