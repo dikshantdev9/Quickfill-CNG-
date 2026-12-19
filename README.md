@@ -89,3 +89,16 @@ npm run build
 - **User Panel:** `/login`, `/signup`, `/home`, `/vehicles`, `/bookings`, `/wallet`, `/settings`
 - **Station Owner Panel:** `/owner/login`, `/owner/signup`, `/owner/dashboard`, `/owner/analytics`, `/owner/orders`, `/owner/workers`
 - **Worker Panel:** `/worker/login`, `/worker/dashboard`
+
+---
+
+## 📜 Legal Notice & Proprietary Rights
+
+**Copyright © 2026 Dikshant Shrikant Gaikwad. All Rights Reserved.**
+
+All source code, UI designs, branding, architecture, and documentation in the **QuickFill CNG** repository are the exclusive intellectual property of the author. Unauthorized copying, cloning, modification, redistribution, reverse engineering, or commercial use of this project or any of its components without prior written permission from the owner is strictly prohibited.
+
+- **Owner:** Dikshant Shrikant Gaikwad
+- **Email:** dikshantdev9@gmail.com
+- **Phone:** +91 8275238798
+
