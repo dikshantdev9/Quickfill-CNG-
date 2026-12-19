@@ -283,19 +283,24 @@ export default function WorkerDashboardPage() {
     scannedOrder?.status === 'Completed'
 
   return (
-    <div className="min-h-screen w-full bg-[#F5F7FA] flex flex-col">
+    <div className="min-h-[100dvh] w-full bg-[#F5F7FA] flex flex-col">
       {/* Top Bar */}
-      <header className="bg-white border-b border-[#EEF0F4] px-5 md:px-8 py-3.5 flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <span className="text-[21px] font-bold text-[#2FB974] tracking-tight">
-            QuickFill
-          </span>
-          <span className="text-[12px] font-semibold bg-[#EAF9F1] text-[#22965C] px-2.5 py-0.5 rounded-full">
+      <header className="sticky top-0 z-40 bg-white border-b border-[#EEF0F4] px-3.5 sm:px-5 md:px-8 py-2.5 sm:py-3.5 flex items-center justify-between gap-2">
+        <div className="min-w-0 flex items-center gap-2 sm:gap-3">
+          <div className="min-w-0">
+            <span className="text-[19px] sm:text-[21px] font-bold text-[#2FB974] tracking-tight leading-tight block">
+              QuickFill
+            </span>
+            <span className="sm:hidden text-[11px] font-medium text-[#6B7280] block truncate max-w-[165px]">
+              {worker.name} • Worker
+            </span>
+          </div>
+          <span className="hidden sm:inline-flex text-[12px] font-semibold bg-[#EAF9F1] text-[#22965C] px-2.5 py-0.5 rounded-full shrink-0">
             Worker Panel
           </span>
         </div>
 
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2 sm:gap-4 shrink-0">
           <div className="hidden sm:block text-right">
             <p className="text-[13.5px] font-semibold text-[#111827] leading-tight">
               {worker.name}
@@ -305,25 +310,28 @@ export default function WorkerDashboardPage() {
 
           <button
             type="button"
+            aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
             onClick={() => {
               const nextMode = isDark ? 'light' : 'dark'
               applyThemeMode(nextMode)
               setIsDark(!isDark)
             }}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[6px] text-[13px] font-medium text-[#374151] hover:bg-[#F9FAFB] bg-transparent border border-[#D1D5DB] cursor-pointer transition-colors"
+            className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-[6px] text-[12.5px] sm:text-[13px] font-medium text-[#374151] hover:bg-[#F9FAFB] bg-transparent border border-[#D1D5DB] cursor-pointer transition-colors"
           >
             {isDark ? (
               <Sun size={15} className="text-[#F59E0B]" />
             ) : (
               <Moon size={15} />
             )}
-            <span>{isDark ? 'Light Mode' : 'Dark Mode'}</span>
+            <span className="hidden sm:inline">
+              {isDark ? 'Light Mode' : 'Dark Mode'}
+            </span>
           </button>
 
           <button
             type="button"
             onClick={handleLogout}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[6px] text-[13px] font-medium text-[#DC2626] hover:bg-red-50 bg-transparent border border-red-200 cursor-pointer transition-colors"
+            className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-[6px] text-[12.5px] sm:text-[13px] font-medium text-[#DC2626] hover:bg-red-50 bg-transparent border border-red-200 cursor-pointer transition-colors"
           >
             <LogOut size={15} />
             <span>Logout</span>
@@ -331,42 +339,44 @@ export default function WorkerDashboardPage() {
         </div>
       </header>
 
-      {/* Main Content */}
-      <main className="flex-1 flex flex-col items-center justify-center p-4 md:p-8">
-        <div className="w-full max-w-[490px] space-y-4">
-          {/* Worker Stats Mini-Strip */}
-          <div className="grid grid-cols-2 gap-3">
-            <div className="bg-white rounded-[12px] border border-[#EEF0F4] px-4 py-3.5 shadow-[0_2px_10px_rgba(15,23,42,0.04)] flex items-center justify-between">
-              <div>
-                <p className="text-[12px] font-medium text-[#6B7280]">
-                  Verified Scans
-                </p>
-                <p className="text-[22px] font-bold text-[#2FB974] mt-0.5">
-                  {verifiedScans}
-                </p>
+      {/* Main Content (Single-column on Mobile, 2-Column Workspace on Laptop) */}
+      <main className="flex-1 w-full max-w-[1060px] mx-auto p-3.5 sm:p-5 md:p-8 flex flex-col justify-start lg:justify-center">
+        <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 lg:gap-6 items-start">
+          {/* Left Column: Stats + QR Scanner */}
+          <div className="lg:col-span-6 w-full max-w-[520px] mx-auto lg:max-w-none space-y-4">
+            {/* Worker Stats Mini-Strip */}
+            <div className="grid grid-cols-2 gap-3">
+              <div className="bg-white rounded-[12px] border border-[#EEF0F4] px-3.5 sm:px-4 py-3.5 shadow-[0_2px_10px_rgba(15,23,42,0.04)] flex items-center justify-between gap-2">
+                <div className="min-w-0">
+                  <p className="text-[11.5px] sm:text-[12px] font-medium text-[#6B7280] truncate">
+                    Verified Scans
+                  </p>
+                  <p className="text-[20px] sm:text-[22px] font-bold text-[#2FB974] mt-0.5">
+                    {verifiedScans}
+                  </p>
+                </div>
+                <span className="w-9 h-9 sm:w-10 sm:h-10 rounded-[10px] bg-[#EAF9F1] text-[#2FB974] flex items-center justify-center shrink-0">
+                  <CheckCircle2 size={19} />
+                </span>
               </div>
-              <span className="w-10 h-10 rounded-[10px] bg-[#EAF9F1] text-[#2FB974] flex items-center justify-center">
-                <CheckCircle2 size={20} />
-              </span>
+
+              <div className="bg-white rounded-[12px] border border-[#EEF0F4] px-3.5 sm:px-4 py-3.5 shadow-[0_2px_10px_rgba(15,23,42,0.04)] flex items-center justify-between gap-2">
+                <div className="min-w-0">
+                  <p className="text-[11.5px] sm:text-[12px] font-medium text-[#6B7280] truncate">
+                    Pending Slots
+                  </p>
+                  <p className="text-[20px] sm:text-[22px] font-bold text-[#D97706] mt-0.5">
+                    {pendingOrders.length}
+                  </p>
+                </div>
+                <span className="w-9 h-9 sm:w-10 sm:h-10 rounded-[10px] bg-amber-50 text-[#D97706] flex items-center justify-center shrink-0">
+                  <Clock3 size={19} />
+                </span>
+              </div>
             </div>
 
-            <div className="bg-white rounded-[12px] border border-[#EEF0F4] px-4 py-3.5 shadow-[0_2px_10px_rgba(15,23,42,0.04)] flex items-center justify-between">
-              <div>
-                <p className="text-[12px] font-medium text-[#6B7280]">
-                  Pending Slots
-                </p>
-                <p className="text-[22px] font-bold text-[#D97706] mt-0.5">
-                  {pendingOrders.length}
-                </p>
-              </div>
-              <span className="w-10 h-10 rounded-[10px] bg-amber-50 text-[#D97706] flex items-center justify-center">
-                <Clock3 size={20} />
-              </span>
-            </div>
-          </div>
-
-          {/* Scanner Card */}
-          <div className="bg-white rounded-[16px] shadow-[0_10px_34px_rgba(15,23,42,0.06)] border border-[#EEF0F4] p-6 md:p-7">
+            {/* Scanner Card */}
+            <div className="bg-white rounded-[16px] shadow-[0_10px_34px_rgba(15,23,42,0.06)] border border-[#EEF0F4] p-4 sm:p-6 md:p-7">
             <div className="flex flex-col items-center text-center mb-6">
               <span className="w-12 h-12 rounded-full bg-blue-50 text-[#1677FF] flex items-center justify-center mb-3">
                 <QrCode size={24} />
@@ -565,36 +575,37 @@ export default function WorkerDashboardPage() {
                 }}
                 placeholder="Or enter Booking / Order ID..."
                 aria-label="Booking ID"
-                className="flex-1 h-[38px] rounded-[6px] border border-[#D1D5DB] px-3 text-[13px] text-[#111827] placeholder:text-[#9CA3AF] focus:border-[#1677FF] focus:outline-none"
+                className="flex-1 min-w-0 h-[38px] rounded-[6px] border border-[#D1D5DB] px-3 text-[13px] text-[#111827] placeholder:text-[#9CA3AF] focus:border-[#1677FF] focus:outline-none"
               />
               <button
                 type="submit"
-                className="h-[38px] px-3.5 rounded-[6px] bg-[#111827] hover:bg-[#1F2937] text-white text-[13px] font-medium cursor-pointer border-0"
+                className="h-[38px] px-3.5 rounded-[6px] bg-[#111827] hover:bg-[#1F2937] text-white text-[13px] font-medium cursor-pointer border-0 shrink-0"
               >
                 Verify
               </button>
             </form>
           )}
+            </div>
           </div>
 
-          {/* Incoming Queue & Completed Today Tabs */}
-          <div className="bg-white rounded-[16px] shadow-[0_6px_24px_rgba(15,23,42,0.05)] border border-[#EEF0F4] p-5">
+          {/* Right Column: Incoming Queue & Completed Tabs */}
+          <div className="lg:col-span-6 w-full max-w-[520px] mx-auto lg:max-w-none bg-white rounded-[16px] shadow-[0_6px_24px_rgba(15,23,42,0.05)] border border-[#EEF0F4] p-4 sm:p-5 md:p-6">
             <div className="flex items-center gap-2 mb-4">
               <button
                 type="button"
                 onClick={() => setQueueTab('pending')}
-                className={`flex-1 h-[36px] rounded-[8px] text-[13px] font-semibold border cursor-pointer transition ${
+                className={`flex-1 h-[36px] px-2 rounded-[8px] text-[12px] sm:text-[13px] font-semibold border cursor-pointer transition whitespace-nowrap ${
                   queueTab === 'pending'
                     ? 'bg-[#1677FF] border-[#1677FF] text-white'
                     : 'bg-[#F9FAFB] border-[#E5E7EB] text-[#4B5563]'
                 }`}
               >
-                Incoming Queue ({pendingOrders.length})
+                Incoming ({pendingOrders.length})
               </button>
               <button
                 type="button"
                 onClick={() => setQueueTab('completed')}
-                className={`flex-1 h-[36px] rounded-[8px] text-[13px] font-semibold border cursor-pointer transition ${
+                className={`flex-1 h-[36px] px-2 rounded-[8px] text-[12px] sm:text-[13px] font-semibold border cursor-pointer transition whitespace-nowrap ${
                   queueTab === 'completed'
                     ? 'bg-[#2FB974] border-[#2FB974] text-white'
                     : 'bg-[#F9FAFB] border-[#E5E7EB] text-[#4B5563]'
@@ -610,7 +621,7 @@ export default function WorkerDashboardPage() {
                   No pending bookings in queue.
                 </p>
               ) : (
-                <div className="space-y-2.5">
+                <div className="space-y-2.5 max-h-[460px] overflow-y-auto pr-0.5">
                   {pendingOrders.map((order) => (
                     <div
                       key={order.id}
@@ -643,7 +654,7 @@ export default function WorkerDashboardPage() {
                 No completed fills yet.
               </p>
             ) : (
-              <div className="space-y-2.5">
+              <div className="space-y-2.5 max-h-[460px] overflow-y-auto pr-0.5">
                 {completedOrders.map((order) => (
                   <div
                     key={order.id}
