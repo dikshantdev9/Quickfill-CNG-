@@ -3,18 +3,26 @@ import { useNavigate } from 'react-router-dom'
 import MobileShell from '../../components/MobileShell'
 import StationIllustration from '../../components/StationIllustration'
 import { PrimaryButton, UnderlinedInput } from '../../components/FormControls'
-import { normalizePhone, registerUserAccount } from '../../utils/authStorage'
+import {
+  normalizePhone,
+  registerUserAccount,
+  signInOrCreateGoogleUser,
+} from '../../utils/authStorage'
+import { signInWithGoogleAccount } from '../../services/googleAuthService'
 
 export default function SignUpPage() {
   const navigate = useNavigate()
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
+  const [passcode, setPasscode] = useState('')
+  const [googleLoading, setGoogleLoading] = useState(false)
   const [feedback, setFeedback] = useState({ type: '', text: '' })
 
   const handleSubmit = (e) => {
     e.preventDefault()
     const cleanName = name.trim()
     const cleanPhone = normalizePhone(phone)
+    const cleanPasscode = passcode.trim()
 
     if (!cleanName || cleanPhone.length < 10) {
       setFeedback({
@@ -24,22 +32,47 @@ export default function SignUpPage() {
       return
     }
 
-    const registered = registerUserAccount(cleanName, cleanPhone)
+    if (cleanPasscode.length < 4) {
+      setFeedback({
+        type: 'error',
+        text: 'Please create a passcode of at least 4 digits.',
+      })
+      return
+    }
+
+    const registered = registerUserAccount(cleanName, cleanPhone, cleanPasscode)
     setFeedback({
       type: 'success',
       text: `Account registered for ${registered.name} (${registered.phone}).`,
     })
   }
 
+  const handleGoogleSignUp = async () => {
+    setGoogleLoading(true)
+    setFeedback({ type: '', text: '' })
+    try {
+      const googleUser = await signInWithGoogleAccount()
+      signInOrCreateGoogleUser(googleUser)
+      navigate('/home')
+    } catch (err) {
+      setFeedback({
+        type: 'error',
+        text: err.message || 'Unable to sign in with Google.',
+      })
+    } finally {
+      setGoogleLoading(false)
+    }
+  }
+
   return (
     <MobileShell>
       {/* Top Station Illustration */}
-      <div className="w-full flex justify-center mt-2 mb-8">
-        <StationIllustration className="w-[92%] max-w-[345px] h-auto" />
+      <div className="w-full flex justify-center mt-1 mb-6">
+        <StationIllustration className="w-[88%] max-w-[325px] h-auto" />
       </div>
 
       {/* Heading */}
-      <h1 className="text-[28px] leading-[1.28] text-center text-[#1D1D1F] font-normal mb-9">
+      <h1 className="text-[27px] leading-[1.26] text-center text-[#1D1D1F] font-normal mb-7">
         <span className="font-bold text-[#36B57B]">Sign up</span> your
         <br />
         Account
@@ -57,7 +90,7 @@ export default function SignUpPage() {
             if (feedback.text) setFeedback({ type: '', text: '' })
           }}
           placeholder="Enter your full name"
-          className="mb-6"
+          className="mb-5"
         />
 
         <UnderlinedInput
@@ -71,14 +104,65 @@ export default function SignUpPage() {
             if (feedback.text) setFeedback({ type: '', text: '' })
           }}
           placeholder="9876543210"
+          className="mb-5"
+        />
+
+        <UnderlinedInput
+          id="signup-passcode"
+          label="Create Passcode (4-6 digits)"
+          type="password"
+          inputMode="numeric"
+          value={passcode}
+          onChange={(e) => {
+            setPasscode(e.target.value.replace(/\D/g, '').slice(0, 6))
+            if (feedback.text) setFeedback({ type: '', text: '' })
+          }}
+          placeholder="Enter 4-digit PIN (e.g. 1234)"
           className="mb-7"
         />
 
         <PrimaryButton type="submit">Register</PrimaryButton>
 
+        {/* Divider */}
+        <div className="flex items-center gap-3 my-4">
+          <span className="h-[1px] flex-1 bg-[#E5E5EA]" />
+          <span className="text-[12px] font-medium text-[#8E8E93] uppercase tracking-wider">
+            or
+          </span>
+          <span className="h-[1px] flex-1 bg-[#E5E5EA]" />
+        </div>
+
+        {/* Google Sign-In */}
+        <button
+          type="button"
+          onClick={handleGoogleSignUp}
+          disabled={googleLoading}
+          className="w-full h-[48px] rounded-[10px] border border-[#D1D5DB] bg-white hover:bg-[#F9FAFB] active:scale-[0.99] text-[#1D1D1F] text-[15px] font-semibold flex items-center justify-center gap-2.5 cursor-pointer transition shadow-[0_2px_8px_rgba(15,23,42,0.05)] disabled:opacity-60"
+        >
+          <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
+            <path
+              fill="#EA4335"
+              d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"
+            />
+            <path
+              fill="#4285F4"
+              d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"
+            />
+            <path
+              fill="#FBBC05"
+              d="M10.53 28.59a14.5 14.5 0 0 1 0-9.18l-7.98-6.19a24.01 24.01 0 0 0 0 21.56l7.98-6.19z"
+            />
+            <path
+              fill="#34A853"
+              d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"
+            />
+          </svg>
+          {googleLoading ? 'Connecting...' : 'Continue with Google'}
+        </button>
+
         {feedback.text && (
           <div
-            className={`mt-3 text-center text-[13px] ${
+            className={`mt-3.5 text-center text-[13px] ${
               feedback.type === 'error' ? 'text-[#D9433D]' : 'text-[#2FA36E]'
             }`}
           >
@@ -97,7 +181,7 @@ export default function SignUpPage() {
       </form>
 
       {/* Bottom Login Link */}
-      <p className="mt-7 text-center text-[14.5px] text-[#222222]">
+      <p className="mt-6 text-center text-[14.5px] text-[#222222]">
         Already have an account?{' '}
         <button
           type="button"

@@ -356,13 +356,20 @@ export function startFirestoreSync() {
         if (!snap.empty) {
           const items = snap.docs
             .map((d) => d.data())
-            .filter((u) => u && u.phone)
+            .filter((u) => u && (u.phone || u.email || u.uid))
           safeWriteJson(REGISTERED_USERS_KEY, items)
 
           const current = safeReadJson(CURRENT_USER_KEY, null)
-          if (current?.phone) {
+          if (current?.phone || current?.email || current?.uid) {
             const match = items.find(
-              (u) => normalizePhone(u.phone) === normalizePhone(current.phone)
+              (u) =>
+                (current.phone &&
+                  u.phone &&
+                  normalizePhone(u.phone) === normalizePhone(current.phone)) ||
+                (current.uid && u.uid && u.uid === current.uid) ||
+                (current.email &&
+                  u.email &&
+                  u.email.toLowerCase() === current.email.toLowerCase())
             )
             if (match) {
               safeWriteJson(CURRENT_USER_KEY, { ...current, ...match })
@@ -578,11 +585,21 @@ export async function deleteVehiclesFromFirestore(vehicleIds) {
 
 export async function syncUserToFirestore(user) {
   const cleanPhone = normalizePhone(user?.phone)
-  if (!cleanPhone) return
+  const docId =
+    cleanPhone ||
+    user?.uid ||
+    (user?.email
+      ? `google_${user.email.toLowerCase().replace(/[^a-z0-9]/g, '_')}`
+      : '')
+  if (!docId) return
   try {
     await setDoc(
-      doc(db, 'users', cleanPhone),
-      { ...user, phone: cleanPhone, updatedAt: new Date().toISOString() },
+      doc(db, 'users', docId),
+      {
+        ...user,
+        ...(cleanPhone ? { phone: cleanPhone } : {}),
+        updatedAt: new Date().toISOString(),
+      },
       { merge: true }
     )
     await markBootstrapSeeded('usersSeeded')
