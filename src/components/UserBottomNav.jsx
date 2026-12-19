@@ -79,7 +79,7 @@ export default function UserBottomNav() {
   return (
     <nav
       aria-label="User navigation"
-      className="w-full h-[68px] bg-[#2FB974] grid grid-cols-3 items-center shrink-0 z-[600]"
+      className="w-full min-h-[64px] pb-[env(safe-area-inset-bottom)] bg-[#2FB974] grid grid-cols-3 items-center shrink-0 z-[600]"
     >
       {NAV_ITEMS.map(({ key, label, path, Icon }) => {
         const isActive = location.pathname === path
@@ -90,7 +90,7 @@ export default function UserBottomNav() {
             aria-label={label}
             aria-current={isActive ? 'page' : undefined}
             onClick={() => navigate(path)}
-            className="h-full flex items-center justify-center cursor-pointer bg-transparent border-0 focus:outline-none"
+            className="h-[64px] flex items-center justify-center cursor-pointer bg-transparent border-0 focus:outline-none"
           >
             <span
               className={`w-[46px] h-[46px] rounded-full flex items-center justify-center transition-all ${

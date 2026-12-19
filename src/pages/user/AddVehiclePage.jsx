@@ -53,7 +53,7 @@ export default function AddVehiclePage() {
       >
         <BackHeader onBack={() => navigate('/vehicles')} label="Back to vehicles" />
 
-        <div className="px-9 pt-5">
+        <div className="px-5 sm:px-8 pt-5">
           {/* Vehicle Number */}
           <div className="mb-8">
             <label

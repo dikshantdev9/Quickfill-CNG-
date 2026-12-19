@@ -152,7 +152,13 @@ export default function MapHomePage() {
     stationsLayerRef.current = L.layerGroup().addTo(map)
     mapInstanceRef.current = map
 
+    const handleResize = () => map.invalidateSize()
+    window.addEventListener('resize', handleResize)
+    const resizeTimer = setTimeout(handleResize, 120)
+
     return () => {
+      clearTimeout(resizeTimer)
+      window.removeEventListener('resize', handleResize)
       map.remove()
       mapInstanceRef.current = null
       stationsLayerRef.current = null
@@ -359,7 +365,7 @@ export default function MapHomePage() {
                   onClick={() =>
                     navigate(`/station/${station.id}`, { state: { station } })
                   }
-                  className="bg-white/95 backdrop-blur-xs rounded-[12px] shadow-[0_4px_14px_rgba(0,0,0,0.14)] border border-black/10 p-2.5 text-left cursor-pointer hover:scale-[1.01] active:scale-[0.99] transition"
+                  className="min-w-0 w-full bg-white/95 backdrop-blur-xs rounded-[12px] shadow-[0_4px_14px_rgba(0,0,0,0.14)] border border-black/10 p-2.5 text-left cursor-pointer hover:scale-[1.01] active:scale-[0.99] transition"
                 >
                   <div className="flex items-center justify-between gap-1 mb-1">
                     <span className="inline-flex items-center gap-1 text-[10.5px] font-semibold text-[#3C3C43]">

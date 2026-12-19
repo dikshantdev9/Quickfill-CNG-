@@ -208,7 +208,7 @@ export default function BookSlotPage() {
         </div>
 
         {/* Form Fields */}
-        <div className="px-9 pt-5">
+        <div className="px-5 sm:px-8 pt-5">
           {/* Vehicle Selector */}
           {vehicles.length > 0 && (
             <div className="mb-7">

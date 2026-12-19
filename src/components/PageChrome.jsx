@@ -34,9 +34,9 @@ export function BottomActionBar({ children, type = 'button', form, onClick }) {
       type={type}
       form={form}
       onClick={onClick}
-      className="w-full h-[68px] bg-[#2FB974] hover:bg-[#28A667] active:bg-[#23965C] text-white text-[16px] font-semibold flex items-center justify-center shrink-0 cursor-pointer border-0 transition-colors"
+      className="w-full min-h-[64px] pb-[env(safe-area-inset-bottom)] bg-[#2FB974] hover:bg-[#28A667] active:bg-[#23965C] text-white text-[16px] font-semibold flex items-center justify-center shrink-0 cursor-pointer border-0 transition-colors"
     >
-      {children}
+      <span className="py-4">{children}</span>
     </button>
   )
 }

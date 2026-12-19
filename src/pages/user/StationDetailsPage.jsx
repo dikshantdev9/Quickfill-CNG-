@@ -114,8 +114,8 @@ export default function StationDetailsPage() {
         </div>
 
         {/* Station Logo + Title + Description */}
-        <div className="px-5 pt-2 pb-4 flex items-start gap-4">
-          <CngLogoIcon className="w-[82px] h-[82px] shrink-0 drop-shadow-xs" />
+        <div className="px-5 pt-2 pb-4 flex items-start gap-3.5 sm:gap-4">
+          <CngLogoIcon className="w-[68px] h-[68px] sm:w-[82px] sm:h-[82px] shrink-0 drop-shadow-xs" />
           <div className="flex-1 min-w-0 pt-0.5">
             <h1 className="text-[19.5px] leading-[1.3] font-bold text-[#32B377]">
               {station.name}
@@ -231,11 +231,11 @@ export default function StationDetailsPage() {
         </div>
 
         {/* Direction Options */}
-        <div className="px-5 pt-4 flex items-center gap-2.5">
+        <div className="px-5 pt-4 pb-5 flex flex-wrap items-center gap-2.5">
           <button
             type="button"
             onClick={handleInAppDirections}
-            className="flex-1 h-[44px] rounded-[10px] border border-[#2FB974] bg-[#EAF9F1] hover:bg-[#DCF4E7] text-[#1F7A4F] text-[14px] font-semibold flex items-center justify-center gap-2 cursor-pointer transition-colors"
+            className="flex-1 min-w-[175px] h-[44px] px-3 rounded-[10px] border border-[#2FB974] bg-[#EAF9F1] hover:bg-[#DCF4E7] text-[#1F7A4F] text-[13.5px] sm:text-[14px] font-semibold flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer transition-colors"
           >
             <svg
               width="17"

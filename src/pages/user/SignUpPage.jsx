@@ -67,12 +67,12 @@ export default function SignUpPage() {
   return (
     <MobileShell>
       {/* Top Station Illustration */}
-      <div className="w-full flex justify-center mt-1 mb-6">
-        <StationIllustration className="w-[88%] max-w-[325px] h-auto" />
+      <div className="w-full flex justify-center mt-0.5 sm:mt-1 mb-4 sm:mb-6">
+        <StationIllustration className="w-[72%] sm:w-[88%] max-w-[260px] sm:max-w-[325px] h-auto" />
       </div>
 
       {/* Heading */}
-      <h1 className="text-[27px] leading-[1.26] text-center text-[#1D1D1F] font-normal mb-7">
+      <h1 className="text-[24px] sm:text-[27px] leading-[1.24] text-center text-[#1D1D1F] font-normal mb-5 sm:mb-7">
         <span className="font-bold text-[#36B57B]">Sign up</span> your
         <br />
         Account
