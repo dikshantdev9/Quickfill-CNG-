@@ -11,6 +11,7 @@ import {
   signInOrCreateGoogleUser,
 } from '../../utils/authStorage'
 import { signInWithGoogleAccount } from '../../services/googleAuthService'
+import { syncUserToFirestore } from '../../services/firestoreSync'
 
 export default function LoginPage() {
   const navigate = useNavigate()
@@ -45,7 +46,11 @@ export default function LoginPage() {
       return
     }
 
-    setActiveUser(result.user)
+    const loggedIn = setActiveUser({
+      ...result.user,
+      lastLoginAt: new Date().toISOString(),
+    })
+    void syncUserToFirestore(loggedIn)
     navigate('/home')
   }
 

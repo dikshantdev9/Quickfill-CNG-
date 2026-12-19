@@ -585,12 +585,16 @@ export async function deleteVehiclesFromFirestore(vehicleIds) {
 
 export async function syncUserToFirestore(user) {
   const cleanPhone = normalizePhone(user?.phone)
+  const cleanEmail = String(user?.email || '')
+    .trim()
+    .toLowerCase()
+    .replace(/\//g, '')
   const docId =
+    (user?.authProvider === 'google' && cleanEmail) ||
     cleanPhone ||
+    cleanEmail ||
     user?.uid ||
-    (user?.email
-      ? `google_${user.email.toLowerCase().replace(/[^a-z0-9]/g, '_')}`
-      : '')
+    ''
   if (!docId) return
   try {
     await setDoc(
@@ -598,10 +602,14 @@ export async function syncUserToFirestore(user) {
       {
         ...user,
         ...(cleanPhone ? { phone: cleanPhone } : {}),
+        ...(cleanEmail ? { email: cleanEmail } : {}),
         updatedAt: new Date().toISOString(),
       },
       { merge: true }
     )
+    if (user?.uid && docId !== user.uid) {
+      await deleteDoc(doc(db, 'users', String(user.uid))).catch(() => {})
+    }
     await markBootstrapSeeded('usersSeeded')
   } catch {
     // Ignore write errors

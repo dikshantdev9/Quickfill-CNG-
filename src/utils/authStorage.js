@@ -104,6 +104,7 @@ export function signInOrCreateGoogleUser({ uid, displayName, email, photoURL }) 
     email: cleanEmail || existing?.email || '',
     photo: existing?.photo || photoURL || '',
     authProvider: 'google',
+    lastLoginAt: new Date().toISOString(),
   }
 
   const others = users.filter(
