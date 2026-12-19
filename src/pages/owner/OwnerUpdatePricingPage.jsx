@@ -40,8 +40,8 @@ export default function OwnerUpdatePricingPage() {
 
   return (
     <OwnerLayout>
-      <div className="min-h-[calc(100vh-4rem)] flex items-center justify-center p-4">
-        <div className="bg-white rounded-[16px] shadow-[0_8px_30px_rgba(15,23,42,0.06)] border border-[#EEF0F4] px-8 py-9 flex flex-col items-center text-center max-w-[400px] w-full">
+      <div className="min-h-[calc(100dvh-5.5rem)] md:min-h-[calc(100vh-4rem)] flex items-center justify-center p-1 sm:p-4">
+        <div className="bg-white rounded-[16px] shadow-[0_8px_30px_rgba(15,23,42,0.06)] border border-[#EEF0F4] px-5 py-8 sm:px-8 sm:py-9 flex flex-col items-center text-center max-w-[400px] w-full">
           <span className="w-12 h-12 rounded-full bg-[#EAF9F1] text-[#2FB974] flex items-center justify-center mb-4">
             <IndianRupee size={22} />
           </span>

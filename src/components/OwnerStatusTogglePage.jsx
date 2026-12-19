@@ -52,8 +52,8 @@ export default function OwnerStatusTogglePage({
 
   return (
     <OwnerLayout>
-      <div className="min-h-[calc(100vh-4rem)] flex items-center justify-center p-4">
-        <div className="bg-white rounded-[16px] shadow-[0_8px_30px_rgba(15,23,42,0.06)] border border-[#EEF0F4] px-10 py-10 flex flex-col items-center text-center max-w-[360px] w-full">
+      <div className="min-h-[calc(100dvh-5.5rem)] md:min-h-[calc(100vh-4rem)] flex items-center justify-center p-1 sm:p-4">
+        <div className="bg-white rounded-[16px] shadow-[0_8px_30px_rgba(15,23,42,0.06)] border border-[#EEF0F4] px-6 py-8 sm:px-10 sm:py-10 flex flex-col items-center text-center max-w-[360px] w-full">
           <h1 className="text-[22px] font-bold text-[#111827] mb-7">{title}</h1>
 
           <button

@@ -88,8 +88,8 @@ export default function OwnerDashboardPage() {
   return (
     <OwnerLayout>
       {/* Header Row + Live Station Status Quick Pills */}
-      <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
-        <h1 className="text-[22px] font-bold text-[#1F2937]">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-5 sm:mb-6">
+        <h1 className="text-[20px] sm:text-[22px] font-bold text-[#1F2937]">
           Dashboard Overview
         </h1>
 
@@ -131,8 +131,8 @@ export default function OwnerDashboardPage() {
       </div>
 
       {/* KPI Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-6">
-        <div className="bg-white rounded-[12px] px-6 py-5 shadow-[0_2px_12px_rgba(15,23,42,0.05)] border border-[#EEF0F4] flex items-center justify-between">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-5 mb-5 sm:mb-6">
+        <div className="bg-white rounded-[12px] px-4 py-4 sm:px-6 sm:py-5 shadow-[0_2px_12px_rgba(15,23,42,0.05)] border border-[#EEF0F4] flex items-center justify-between">
           <div>
             <p className="text-[13.5px] font-medium text-[#4B5563]">
               Total Bookings
@@ -146,7 +146,7 @@ export default function OwnerDashboardPage() {
           </span>
         </div>
 
-        <div className="bg-white rounded-[12px] px-6 py-5 shadow-[0_2px_12px_rgba(15,23,42,0.05)] border border-[#EEF0F4] flex items-center justify-between">
+        <div className="bg-white rounded-[12px] px-4 py-4 sm:px-6 sm:py-5 shadow-[0_2px_12px_rgba(15,23,42,0.05)] border border-[#EEF0F4] flex items-center justify-between">
           <div>
             <p className="text-[13.5px] font-medium text-[#4B5563]">
               Available Workers
@@ -160,7 +160,7 @@ export default function OwnerDashboardPage() {
           </span>
         </div>
 
-        <div className="bg-white rounded-[12px] px-6 py-5 shadow-[0_2px_12px_rgba(15,23,42,0.05)] border border-[#EEF0F4] flex items-center justify-between">
+        <div className="bg-white rounded-[12px] px-4 py-4 sm:px-6 sm:py-5 shadow-[0_2px_12px_rgba(15,23,42,0.05)] border border-[#EEF0F4] flex items-center justify-between">
           <div>
             <p className="text-[13.5px] font-medium text-[#4B5563]">Revenue</p>
             <p className="text-[26px] font-bold text-[#5B5CE6] mt-1">
@@ -284,22 +284,15 @@ export default function OwnerDashboardPage() {
         )}
       </div>
 
-      <div className="bg-white rounded-[12px] shadow-[0_2px_12px_rgba(15,23,42,0.05)] border border-[#EEF0F4] overflow-x-auto">
+      <div className="bg-white rounded-[12px] shadow-[0_2px_12px_rgba(15,23,42,0.05)] border border-[#EEF0F4] overflow-hidden">
         {orders.length === 0 ? (
           <p className="py-8 text-center text-[13.5px] text-[#9CA3AF]">
             No bookings yet.
           </p>
         ) : (
-          <div className="min-w-[650px]">
-            <div className="grid grid-cols-[1.2fr_1.3fr_0.75fr_0.9fr_0.9fr] gap-3 px-6 py-3 bg-[#F9FAFB] border-b border-[#EEF0F4] text-[11px] font-bold uppercase tracking-wider text-[#6B7280]">
-              <span>Customer</span>
-              <span>Vehicle</span>
-              <span>Amount</span>
-              <span>Status</span>
-              <span className="text-right">Order ID</span>
-            </div>
-
-            <div className="divide-y divide-[#F1F3F5]">
+          <>
+            {/* Mobile Card View */}
+            <div className="md:hidden divide-y divide-[#F1F3F5]">
               {orders.map((booking) => {
                 const isFilled =
                   booking.status === 'CNG Filled' ||
@@ -309,22 +302,13 @@ export default function OwnerDashboardPage() {
                   ? `${booking.vehicleNumber}${booking.vehicleName ? ` (${booking.vehicleName})` : ''}`
                   : '—'
                 return (
-                  <div
-                    key={booking.id}
-                    className="grid grid-cols-[1.2fr_1.3fr_0.75fr_0.9fr_0.9fr] items-center gap-3 px-6 py-3.5 text-[13.5px] hover:bg-[#FAFBFC] transition-colors"
-                  >
-                    <span className="text-[#374151] font-medium truncate">
-                      by {booking.userName}
-                    </span>
-                    <span className="text-[13px] font-medium text-[#2563EB] truncate">
-                      {vehicleLabel}
-                    </span>
-                    <span className="font-bold text-[#111827]">
-                      ₹{booking.amount}
-                    </span>
-                    <span>
+                  <div key={booking.id} className="p-4 space-y-1.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[13.5px] font-semibold text-[#111827] truncate">
+                        by {booking.userName}
+                      </span>
                       <span
-                        className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[12px] font-semibold ${
+                        className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11.5px] font-semibold shrink-0 ${
                           isFilled
                             ? 'bg-[#EAF9F1] text-[#1F7A4F]'
                             : isCancelled
@@ -334,15 +318,80 @@ export default function OwnerDashboardPage() {
                       >
                         {booking.status}
                       </span>
-                    </span>
-                    <span className="text-[12.5px] font-medium text-[#9CA3AF] text-right truncate">
-                      {formatShortOrderId(booking.id)}
-                    </span>
+                    </div>
+                    <p className="text-[12.5px] font-medium text-[#2563EB] truncate">
+                      {vehicleLabel}
+                    </p>
+                    <div className="flex items-center justify-between text-[13px] pt-0.5">
+                      <span className="font-bold text-[#111827]">
+                        ₹{booking.amount}
+                      </span>
+                      <span className="text-[12px] font-medium text-[#9CA3AF]">
+                        {formatShortOrderId(booking.id)}
+                      </span>
+                    </div>
                   </div>
                 )
               })}
             </div>
-          </div>
+
+            {/* Laptop / Desktop Table View */}
+            <div className="hidden md:block overflow-x-auto">
+              <div className="min-w-[650px]">
+                <div className="grid grid-cols-[1.2fr_1.3fr_0.75fr_0.9fr_0.9fr] gap-3 px-6 py-3 bg-[#F9FAFB] border-b border-[#EEF0F4] text-[11px] font-bold uppercase tracking-wider text-[#6B7280]">
+                  <span>Customer</span>
+                  <span>Vehicle</span>
+                  <span>Amount</span>
+                  <span>Status</span>
+                  <span className="text-right">Order ID</span>
+                </div>
+
+                <div className="divide-y divide-[#F1F3F5]">
+                  {orders.map((booking) => {
+                    const isFilled =
+                      booking.status === 'CNG Filled' ||
+                      booking.status === 'Completed'
+                    const isCancelled = booking.status === 'Cancelled'
+                    const vehicleLabel = booking.vehicleNumber
+                      ? `${booking.vehicleNumber}${booking.vehicleName ? ` (${booking.vehicleName})` : ''}`
+                      : '—'
+                    return (
+                      <div
+                        key={booking.id}
+                        className="grid grid-cols-[1.2fr_1.3fr_0.75fr_0.9fr_0.9fr] items-center gap-3 px-6 py-3.5 text-[13.5px] hover:bg-[#FAFBFC] transition-colors"
+                      >
+                        <span className="text-[#374151] font-medium truncate">
+                          by {booking.userName}
+                        </span>
+                        <span className="text-[13px] font-medium text-[#2563EB] truncate">
+                          {vehicleLabel}
+                        </span>
+                        <span className="font-bold text-[#111827]">
+                          ₹{booking.amount}
+                        </span>
+                        <span>
+                          <span
+                            className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[12px] font-semibold ${
+                              isFilled
+                                ? 'bg-[#EAF9F1] text-[#1F7A4F]'
+                                : isCancelled
+                                  ? 'bg-neutral-200 text-[#4B5563]'
+                                  : 'bg-amber-50 text-amber-700'
+                            }`}
+                          >
+                            {booking.status}
+                          </span>
+                        </span>
+                        <span className="text-[12.5px] font-medium text-[#9CA3AF] text-right truncate">
+                          {formatShortOrderId(booking.id)}
+                        </span>
+                      </div>
+                    )
+                  })}
+                </div>
+              </div>
+            </div>
+          </>
         )}
       </div>
     </OwnerLayout>

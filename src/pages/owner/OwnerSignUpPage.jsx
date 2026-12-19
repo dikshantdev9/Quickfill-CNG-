@@ -101,8 +101,8 @@ export default function OwnerSignUpPage() {
   }
 
   return (
-    <div className="min-h-screen w-full bg-[#F4F7FB] flex items-center justify-center p-4 py-8">
-      <div className="w-full max-w-[460px] bg-white rounded-[12px] shadow-[0_8px_30px_rgba(15,23,42,0.06)] px-7 py-7">
+    <div className="min-h-[100dvh] w-full bg-[#F4F7FB] flex items-center justify-center p-4 py-6 sm:py-8">
+      <div className="w-full max-w-[460px] bg-white rounded-[12px] shadow-[0_8px_30px_rgba(15,23,42,0.06)] px-5 py-6 sm:px-7 sm:py-7">
         <div className="mb-3">
           <button
             type="button"

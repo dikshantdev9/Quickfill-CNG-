@@ -295,20 +295,20 @@ export default function OwnerLayout({ children }) {
   )
 
   return (
-    <div className="min-h-screen w-full bg-[#F5F7FA] flex">
-      {/* Desktop Fixed Sidebar */}
-      <aside className="hidden md:block w-[225px] shrink-0 bg-white border-r border-[#EEF0F4]">
+    <div className="min-h-[100dvh] w-full bg-[#F5F7FA] flex">
+      {/* Desktop Fixed/Sticky Sidebar */}
+      <aside className="hidden md:block w-[225px] lg:w-[240px] shrink-0 bg-white border-r border-[#EEF0F4] md:sticky md:top-0 md:h-screen md:overflow-y-auto">
         {sidebarContent}
       </aside>
 
       {/* Mobile Drawer Overlay */}
       {mobileMenuOpen && (
         <div className="fixed inset-0 z-50 md:hidden flex">
-          <div className="w-[225px] bg-white h-full shadow-xl">
+          <div className="w-[250px] max-w-[82vw] bg-white h-full overflow-y-auto pb-[env(safe-area-inset-bottom)] shadow-xl">
             {sidebarContent}
           </div>
           <div
-            className="flex-1 bg-black/30"
+            className="flex-1 bg-black/35"
             onClick={() => setMobileMenuOpen(false)}
           />
         </div>
@@ -316,20 +316,27 @@ export default function OwnerLayout({ children }) {
 
       {/* Main Content Area */}
       <div className="flex-1 min-w-0 flex flex-col">
-        {/* Mobile Top Bar */}
-        <header className="md:hidden bg-white border-b border-[#EEF0F4] px-4 py-3 flex items-center justify-between">
-          <span className="text-[19px] font-bold text-[#2FB974]">QuickFill</span>
+        {/* Sticky Mobile Top Bar */}
+        <header className="md:hidden sticky top-0 z-40 bg-white border-b border-[#EEF0F4] px-4 py-2.5 flex items-center justify-between gap-3">
+          <div className="min-w-0">
+            <span className="text-[18px] font-bold text-[#2FB974] leading-tight block">
+              QuickFill
+            </span>
+            <span className="text-[11px] font-medium text-[#6B7280] block truncate max-w-[220px]">
+              {activeOwner?.stationName || 'Station Owner Panel'}
+            </span>
+          </div>
           <button
             type="button"
             aria-label="Open menu"
             onClick={() => setMobileMenuOpen(true)}
-            className="p-1.5 text-[#374151] bg-transparent border-0 cursor-pointer"
+            className="p-2 -mr-1 text-[#374151] bg-transparent border-0 cursor-pointer shrink-0"
           >
             <Menu size={22} />
           </button>
         </header>
 
-        <main className="flex-1 p-5 md:p-8">{children}</main>
+        <main className="flex-1 p-3.5 sm:p-5 md:p-8">{children}</main>
       </div>
     </div>
   )

@@ -67,8 +67,8 @@ export default function PasscodeLoginCard({
   }
 
   return (
-    <div className="min-h-screen w-full bg-[#F4F7FB] flex items-center justify-center p-4">
-      <div className="w-full max-w-[390px] bg-white rounded-[12px] shadow-[0_8px_30px_rgba(15,23,42,0.06)] px-7 py-8">
+    <div className="min-h-[100dvh] w-full bg-[#F4F7FB] flex items-center justify-center p-4">
+      <div className="w-full max-w-[390px] bg-white rounded-[12px] shadow-[0_8px_30px_rgba(15,23,42,0.06)] px-5 py-7 sm:px-7 sm:py-8">
         {backTo && (
           <div className="mb-3">
             <button

@@ -89,9 +89,9 @@ export default function OwnerOrdersPage() {
 
   return (
     <OwnerLayout>
-      <div className="-m-5 md:-m-8 min-h-screen flex flex-col">
+      <div className="-m-3.5 sm:-m-5 md:-m-8 min-h-full flex flex-col">
         {/* Top White Page Title Strip */}
-        <div className="bg-white border-b border-[#EEF0F4] px-6 md:px-8 py-4 flex flex-wrap items-center justify-between gap-3">
+        <div className="bg-white border-b border-[#EEF0F4] px-4 sm:px-6 md:px-8 py-3.5 sm:py-4 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <h1 className="text-[21px] font-bold text-[#111827]">Order</h1>
             <span className="text-[12.5px] font-semibold bg-[#F3F6FA] text-[#4B5563] px-3 py-1 rounded-full">
@@ -112,11 +112,11 @@ export default function OwnerOrdersPage() {
         </div>
 
         {/* Orders Table Card */}
-        <div className="p-5 md:p-6">
-          <div className="bg-white rounded-[12px] shadow-[0_2px_12px_rgba(15,23,42,0.04)] border border-[#EEF0F4] p-5 md:p-6">
+        <div className="p-3.5 sm:p-5 md:p-6">
+          <div className="bg-white rounded-[12px] shadow-[0_2px_12px_rgba(15,23,42,0.04)] border border-[#EEF0F4] p-4 sm:p-5 md:p-6">
             {/* Search & Status Filter Pills */}
             <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-              <div className="relative w-full max-w-[280px]">
+              <div className="relative w-full md:max-w-[280px]">
                 <Search
                   size={15}
                   className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#9CA3AF] pointer-events-none"
@@ -152,8 +152,62 @@ export default function OwnerOrdersPage() {
               </div>
             </div>
 
-            {/* Table */}
-            <div className="overflow-x-auto">
+            {/* Mobile Cards View */}
+            <div className="md:hidden divide-y divide-[#F1F3F5]">
+              {filteredOrders.length === 0 ? (
+                <p className="py-8 text-center text-[13.5px] text-[#9CA3AF]">
+                  No orders found.
+                </p>
+              ) : (
+                filteredOrders.map((order) => {
+                  const isFilled =
+                    order.status === 'CNG Filled' ||
+                    order.status === 'Completed'
+                  const isCancelled = order.status === 'Cancelled'
+                  const vehicleLabel = order.vehicleNumber
+                    ? `${order.vehicleNumber}${order.vehicleName ? ` (${order.vehicleName})` : ''}`
+                    : '—'
+                  return (
+                    <div key={order.id} className="py-3.5 space-y-1.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-[13.5px] font-bold text-[#111827]">
+                          {formatShortOrderId(order.id)}
+                        </span>
+                        <span
+                          className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11.5px] font-semibold ${
+                            isFilled
+                              ? 'bg-[#EAF9F1] text-[#1F7A4F]'
+                              : isCancelled
+                                ? 'bg-neutral-200 text-[#4B5563]'
+                                : 'bg-amber-50 text-amber-700'
+                          }`}
+                        >
+                          {order.status}
+                        </span>
+                      </div>
+                      <p className="text-[13px] font-medium text-[#374151]">
+                        {order.userName} •{' '}
+                        <span className="text-[#2563EB]">{vehicleLabel}</span>
+                      </p>
+                      <p className="text-[12px] text-[#6B7280] leading-snug">
+                        {order.stationName}
+                      </p>
+                      <div className="flex items-center justify-between text-[12.5px] pt-0.5">
+                        <span className="text-[#6B7280]">
+                          Slot: {order.slotStart} - {order.slotEnd}
+                        </span>
+                        <span className="font-bold text-[#111827]">
+                          ₹{order.amount}
+                        </span>
+                      </div>
+                    </div>
+                  )
+                })
+              )}
+            </div>
+
+            {/* Laptop / Desktop Table */}
+            <div className="hidden md:block overflow-x-auto">
               <table className="w-full min-w-[780px] text-left border-collapse">
                 <thead>
                   <tr className="bg-[#F9FAFB] text-[11px] font-bold uppercase tracking-wider text-[#374151]">

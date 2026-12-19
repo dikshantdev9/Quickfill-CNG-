@@ -64,10 +64,10 @@ export default function OwnerFuelAvailabilityPage() {
 
   return (
     <OwnerLayout>
-      <div className="min-h-[calc(100vh-4rem)] flex items-center justify-center p-4">
-        <div className="w-full max-w-[820px] grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+      <div className="min-h-[calc(100dvh-5.5rem)] md:min-h-[calc(100vh-4rem)] flex items-center justify-center p-1 sm:p-4">
+        <div className="w-full max-w-[820px] grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 items-start">
           {/* Fuel Availability Toggle Card */}
-          <div className="bg-white rounded-[16px] shadow-[0_8px_30px_rgba(15,23,42,0.06)] border border-[#EEF0F4] px-8 py-10 flex flex-col items-center text-center">
+          <div className="bg-white rounded-[16px] shadow-[0_8px_30px_rgba(15,23,42,0.06)] border border-[#EEF0F4] px-6 py-8 sm:px-8 sm:py-10 flex flex-col items-center text-center">
             <h1 className="text-[22px] font-bold text-[#111827] mb-7">
               Fuel Availability
             </h1>
@@ -177,7 +177,7 @@ export default function OwnerFuelAvailabilityPage() {
                 <span>Station Hours &amp; Slot Capacity</span>
               </div>
 
-              <div className="grid grid-cols-3 gap-2.5 mb-3">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-3">
                 <div>
                   <label className="block text-[11.5px] font-semibold text-[#6B7280] mb-1">
                     Open

@@ -96,25 +96,25 @@ export default function OwnerWorkersPage() {
 
   return (
     <OwnerLayout>
-      <div className="-m-5 md:-m-8 min-h-screen flex flex-col">
+      <div className="-m-3.5 sm:-m-5 md:-m-8 min-h-full flex flex-col">
         {/* Top White Centered Header Strip */}
-        <div className="bg-white border-b border-[#EEF0F4] px-6 md:px-8 py-4 flex items-center justify-between">
+        <div className="bg-white border-b border-[#EEF0F4] px-4 sm:px-6 md:px-8 py-3.5 sm:py-4 flex items-center justify-between gap-2">
           <span className="hidden sm:inline-block w-[76px]" />
-          <h1 className="text-[21px] font-bold text-[#111827] text-center">
+          <h1 className="text-[19px] sm:text-[21px] font-bold text-[#111827] sm:text-center">
             Worker Management
           </h1>
-          <span className="text-[12.5px] font-semibold bg-[#F3F6FA] text-[#4B5563] px-3 py-1 rounded-full">
+          <span className="text-[12px] sm:text-[12.5px] font-semibold bg-[#F3F6FA] text-[#4B5563] px-3 py-1 rounded-full shrink-0">
             {filteredWorkers.length}{' '}
             {filteredWorkers.length === 1 ? 'Worker' : 'Workers'}
           </span>
         </div>
 
         {/* Worker Table Card */}
-        <div className="p-5 md:p-6 space-y-6">
-          <div className="bg-white rounded-[12px] shadow-[0_2px_12px_rgba(15,23,42,0.04)] border border-[#EEF0F4] p-5 md:p-6">
+        <div className="p-3.5 sm:p-5 md:p-6 space-y-5 sm:space-y-6">
+          <div className="bg-white rounded-[12px] shadow-[0_2px_12px_rgba(15,23,42,0.04)] border border-[#EEF0F4] p-4 sm:p-5 md:p-6">
             {/* Search & Add Worker Row */}
-            <div className="flex flex-wrap items-center justify-between gap-4 mb-5">
-              <div className="relative w-full max-w-[270px]">
+            <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
+              <div className="relative flex-1 min-w-[170px] sm:max-w-[270px]">
                 <Search
                   size={15}
                   className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#9CA3AF] pointer-events-none"
@@ -142,8 +142,48 @@ export default function OwnerWorkersPage() {
               </button>
             </div>
 
-            {/* Table */}
-            <div className="overflow-x-auto">
+            {/* Mobile Worker Cards */}
+            <div className="md:hidden divide-y divide-[#F1F3F5]">
+              {filteredWorkers.length === 0 ? (
+                <p className="py-8 text-center text-[13.5px] text-[#9CA3AF]">
+                  No matching workers found.
+                </p>
+              ) : (
+                filteredWorkers.map((worker) => (
+                  <div key={worker.id} className="py-3.5 space-y-2">
+                    <div className="flex items-start justify-between gap-2">
+                      <div>
+                        <p className="text-[14.5px] font-semibold text-[#111827]">
+                          {worker.name}
+                        </p>
+                        <p className="text-[12.5px] text-[#6B7280] mt-0.5">
+                          {worker.phone} • PIN: {worker.passcode}
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => handleRemoveWorker(worker.id)}
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-[6px] text-[12px] font-medium text-[#DC2626] bg-red-50 hover:bg-red-100 border border-red-200 cursor-pointer transition-colors shrink-0"
+                      >
+                        <Trash2 size={12} />
+                        <span>Remove</span>
+                      </button>
+                    </div>
+                    <div className="flex items-center justify-between text-[12.5px]">
+                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full font-semibold bg-[#EAF9F1] text-[#1F7A4F]">
+                        {worker.qrScans ?? 0} QR Scans
+                      </span>
+                      <span className="font-semibold text-[#111827]">
+                        Revenue: ₹{worker.revenueCollected ?? 0}
+                      </span>
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
+
+            {/* Laptop / Desktop Table */}
+            <div className="hidden md:block overflow-x-auto">
               <table className="w-full min-w-[700px] text-left border-collapse">
                 <thead>
                   <tr className="bg-[#F9FAFB] text-[11px] font-bold uppercase tracking-wider text-[#374151]">

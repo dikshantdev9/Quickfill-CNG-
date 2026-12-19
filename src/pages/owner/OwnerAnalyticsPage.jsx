@@ -142,6 +142,7 @@ function PolarRadialBarChart({
                 opacity={hoveredIdx === null || isHovered ? 1 : 0.45}
                 onMouseEnter={() => setHoveredIdx(idx)}
                 onMouseLeave={() => setHoveredIdx(null)}
+                onClick={() => setHoveredIdx(isHovered ? null : idx)}
                 className="cursor-pointer transition-all duration-200"
               />
             )
@@ -172,6 +173,7 @@ function PolarRadialBarChart({
               key={item.label}
               onMouseEnter={() => setHoveredIdx(idx)}
               onMouseLeave={() => setHoveredIdx(null)}
+              onClick={() => setHoveredIdx(isHovered ? null : idx)}
               className={`px-3 py-2 rounded-[8px] flex items-center justify-between gap-2 text-[12.5px] cursor-pointer transition-colors ${
                 isHovered
                   ? 'bg-[#F3F6FA] ring-1 ring-[#2FB974]/30'
@@ -244,6 +246,7 @@ function AdvancedCircularRingsChart({ items, centerValue, centerLabel }) {
                 key={item.label}
                 onMouseEnter={() => setHoveredIdx(idx)}
                 onMouseLeave={() => setHoveredIdx(null)}
+                onClick={() => setHoveredIdx(isHovered ? null : idx)}
                 className="cursor-pointer"
               >
                 <circle
@@ -291,6 +294,7 @@ function AdvancedCircularRingsChart({ items, centerValue, centerLabel }) {
               key={item.label}
               onMouseEnter={() => setHoveredIdx(idx)}
               onMouseLeave={() => setHoveredIdx(null)}
+              onClick={() => setHoveredIdx(isHovered ? null : idx)}
               className={`px-3 py-2.5 rounded-[8px] flex items-center justify-between gap-3 text-[13px] cursor-pointer transition-colors ${
                 isHovered
                   ? 'bg-[#F3F6FA] ring-1 ring-[#2FB974]/30'
@@ -595,9 +599,9 @@ export default function OwnerAnalyticsPage() {
       </div>
 
       {/* Circular Analytics Board Grid */}
-      <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 xl:grid-cols-2 gap-4 sm:gap-6">
         {/* Card 1: 360° Polar Radial Bar Chart - Time Slots */}
-        <div className="bg-white rounded-[14px] shadow-[0_4px_20px_rgba(15,23,42,0.05)] border border-[#EEF0F4] p-6">
+        <div className="bg-white rounded-[14px] shadow-[0_4px_20px_rgba(15,23,42,0.05)] border border-[#EEF0F4] p-4 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
             <div>
               <h2 className="text-[16px] font-bold text-[#111827]">
@@ -644,7 +648,7 @@ export default function OwnerAnalyticsPage() {
         </div>
 
         {/* Card 2: Multi-Ring Concentric Circular Bar Chart - Booking Status */}
-        <div className="bg-white rounded-[14px] shadow-[0_4px_20px_rgba(15,23,42,0.05)] border border-[#EEF0F4] p-6">
+        <div className="bg-white rounded-[14px] shadow-[0_4px_20px_rgba(15,23,42,0.05)] border border-[#EEF0F4] p-4 sm:p-6">
           <div className="mb-5">
             <h2 className="text-[16px] font-bold text-[#111827]">
               Booking Status Rings
@@ -661,7 +665,7 @@ export default function OwnerAnalyticsPage() {
         </div>
 
         {/* Card 3: Precision Circular Tank Gauge */}
-        <div className="bg-white rounded-[14px] shadow-[0_4px_20px_rgba(15,23,42,0.05)] border border-[#EEF0F4] p-6">
+        <div className="bg-white rounded-[14px] shadow-[0_4px_20px_rgba(15,23,42,0.05)] border border-[#EEF0F4] p-4 sm:p-6">
           <div className="mb-5">
             <h2 className="text-[16px] font-bold text-[#111827]">
               CNG Tank Circular Gauge
@@ -678,7 +682,7 @@ export default function OwnerAnalyticsPage() {
         </div>
 
         {/* Card 4: 360° Polar Radial Bar Chart - Worker Performance */}
-        <div className="bg-white rounded-[14px] shadow-[0_4px_20px_rgba(15,23,42,0.05)] border border-[#EEF0F4] p-6">
+        <div className="bg-white rounded-[14px] shadow-[0_4px_20px_rgba(15,23,42,0.05)] border border-[#EEF0F4] p-4 sm:p-6">
           <div className="mb-5">
             <h2 className="text-[16px] font-bold text-[#111827]">
               Worker Performance (Polar Bar)
