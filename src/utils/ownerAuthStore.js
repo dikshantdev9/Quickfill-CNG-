@@ -12,7 +12,7 @@ const DEFAULT_OWNER_ACCOUNTS = [
   {
     id: 'OWN-DEFAULT',
     ownerName: 'Station Owner',
-    phone: '9876543210',
+    phone: '0123456789',
     passcode: '1234',
     stationId: 2,
     stationName: 'Mahanagar Gas CNG Station - Pathardi',
@@ -39,9 +39,14 @@ export function getOwnerAccounts() {
       return DEFAULT_OWNER_ACCOUNTS
     }
     const parsed = JSON.parse(raw)
-    return Array.isArray(parsed) && parsed.length > 0
-      ? parsed
-      : DEFAULT_OWNER_ACCOUNTS
+    if (!Array.isArray(parsed) || parsed.length === 0) {
+      return DEFAULT_OWNER_ACCOUNTS
+    }
+    return parsed.map((acc) =>
+      acc?.id === 'OWN-DEFAULT' && acc.phone === '9876543210'
+        ? { ...acc, phone: '0123456789' }
+        : acc
+    )
   } catch {
     return DEFAULT_OWNER_ACCOUNTS
   }

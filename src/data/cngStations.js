@@ -25,7 +25,7 @@ export const NEARBY_CNG_STATIONS = [
     address: 'Pathardi Phata, Nashik',
     city: 'Nashik',
     postalCode: '422010',
-    contact: '9876543210',
+    contact: '0123456789',
     lat: 19.9785,
     lng: 73.7765,
     distanceKm: 2.1,
